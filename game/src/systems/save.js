@@ -7,7 +7,14 @@ export function loadCampaign(fallback) {
     if (!raw) return fallback;
     const data = JSON.parse(raw);
     if (!data || typeof data !== 'object') return fallback;
-    return { ...fallback, ...data, best: data.best || {}, history: Array.isArray(data.history) ? data.history : [] };
+    return {
+      ...fallback,
+      ...data,
+      best: data.best || {},
+      history: Array.isArray(data.history) ? data.history : [],
+      habits: data.habits && typeof data.habits === 'object' ? data.habits : {},
+      suspicionCarry: Number.isFinite(data.suspicionCarry) ? data.suspicionCarry : 0,
+    };
   } catch {
     return fallback;
   }

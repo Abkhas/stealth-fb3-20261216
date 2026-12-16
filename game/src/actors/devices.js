@@ -2,6 +2,7 @@
 import { PUMP, LAMP_RELIGHT, BELL_PERIOD, ALARM } from '../config.js';
 import { addAlarm } from './alarm.js';
 import { say, SPEECH } from './keeperSpeech.js';
+import { recordHabit } from '../systems/routeHabit.js';
 
 export function updatePump(state, dt) {
   const pump = state.round.pump;
@@ -48,6 +49,7 @@ export function ringBell(state) {
     k.investigate = { x: p.x, y: p.y };
     k.investigateTimer = 3.0;
     if (k.state === 'ROUNDS') {
+      recordHabit(state, k);
       k.state = 'SEARCHING';
       k.calm = 0;
       say(k, SPEECH.bell, 'hunt', 2.4);

@@ -27,6 +27,8 @@ export function createState(campaign) {
     },
     purse: 0,
     glassCount: 0,
+    relicsCarried: 0,
+    carriedSuspicion: 0,
     expenses: 0,
     tool: 'lure',
     stock: { lure: 2, smoke: 1, pick: 1 },
@@ -72,6 +74,8 @@ export function loadRoundIntoState(state, roundIndex) {
   state.player.holdLabel = '';
   state.purse = 0;
   state.glassCount = 0;
+  state.relicsCarried = 0;
+  state.carriedSuspicion = 0;
   state.expenses = 0;
   state.tool = 'lure';
   state.stock = { lure: 2, smoke: 1, pick: 1 };

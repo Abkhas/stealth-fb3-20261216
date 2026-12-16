@@ -3,6 +3,7 @@ import { PLAYER } from '../config.js';
 import { moveCircle } from '../world/collision.js';
 import { surfaceAt } from '../world/grid.js';
 import { axisX, axisY, isDown } from '../input.js';
+import { loadInfo } from './weight.js';
 
 const DUST = { stone: '#f4d59a', carpet: '#e7a36b', grate: '#c9b08a' };
 
@@ -19,7 +20,7 @@ export function updatePlayer(state, dt) {
     p.angle = Math.atan2(ay, ax);
   }
   p.moving = len > 0;
-  const speed = p.sneaking ? PLAYER.sneak : PLAYER.walk;
+  const speed = (p.sneaking ? PLAYER.sneak : PLAYER.walk) * loadInfo(state).speedFactor;
   if (p.moving) {
     const moved = moveCircle(grid, p, ax * speed * dt, ay * speed * dt, p.radius);
     p.x = moved.x;

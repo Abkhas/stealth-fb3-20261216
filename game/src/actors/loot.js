@@ -26,6 +26,7 @@ export function updateLoot(state, dt) {
       const carry = droppedCarryValue(drop);
       state.purse += drop.value;
       state.glassCount += drop.glass;
+      state.relicsCarried = (state.relicsCarried || 0) + (drop.relics || 0);
       state.droppedPurse = null;
       state.message = `RECOVERED DROPPED PURSE ($${carry} carry value)`;
       state.messageTimer = 2.8;

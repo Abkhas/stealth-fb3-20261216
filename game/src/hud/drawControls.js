@@ -1,20 +1,18 @@
-// Footer strip 3: controls strip, active-tool sentence and the latest event message.
+// Footer row 1 right: active tool + hint + latest message; footer row 2: single-line controls strip.
 import { C } from '../config.js';
 import { panel, txt, fitText } from './drawText.js';
 
-export function drawControls(ctx, state, model, x, y, w) {
-  const ctrlW = 528;
-  panel(ctx, x, y, ctrlW, 37, { fill: C.panel, stroke: C.panelEdge, radius: 6 });
-  txt(ctx, 'WASD / ARROWS MOVE   ·   SHIFT SNEAK   ·   E TAKE / PINCH / PICK (HOLD)', x + 8, y + 14, { size: 8.6, weight: '800', color: C.cream });
-  txt(ctx, '1-3 TOOLS   ·   CLICK TOSS   ·   P / ESC PAUSE   ·   R RESTART', x + 8, y + 29, { size: 8.6, weight: '800', color: C.goldHi });
-
-  const tx = x + ctrlW + 6;
-  const tw = w - ctrlW - 6;
-  panel(ctx, tx, y, tw, 37, { fill: C.panel, stroke: 'rgba(255,201,74,0.5)', radius: 6 });
+export function drawControls(ctx, state, model, x, y, w, h) {
+  panel(ctx, x, y, w, h, { fill: C.panel, stroke: 'rgba(255,201,74,0.5)', radius: 6 });
   const tool = model.tools.find((t) => t.active) || model.tools[0];
-  txt(ctx, `ACTIVE TOOL: ${tool.name}`, tx + 8, y + 13, { size: 8.6, weight: '800', color: C.gold });
-  txt(ctx, fitText(ctx, model.toolHint, tw - 16, 9.4, '800'), tx + 8, y + 27, { size: 9.4, weight: '800', color: C.cream });
-
+  txt(ctx, `ACTIVE TOOL: ${tool.name}`, x + 8, y + 14, { size: 9.8, weight: '800', color: C.gold });
+  txt(ctx, fitText(ctx, model.toolHint, w - 150, 8.6, '700'), x + w - 8, y + 14, { size: 8.6, weight: '700', color: C.cream, align: 'right' });
   const msg = model.message || 'STEAL 3 RELICS, REACH THE NAMED EXIT, THEN CHOOSE BANK OR CARRY';
-  txt(ctx, fitText(ctx, msg, w, 9.6, '800'), x + 2, y + 49, { size: 9.6, weight: '800', color: model.message ? C.gold : C.muted, shadow: true });
+  txt(ctx, fitText(ctx, msg, w - 16, 10.4, '800'), x + 8, y + 30, { size: 10.4, weight: '800', color: model.message ? C.goldHi : C.muted });
+
+  // Single-line controls strip at y = footer + 49 (589).
+  const sy = y + 44;
+  panel(ctx, 14, sy, 800, 18, { fill: C.panel, stroke: C.panelEdge, radius: 5 });
+  const strip = 'WASD / ARROWS MOVE  ·  SHIFT SNEAK  ·  E HOLD TAKE / PINCH / PICK  ·  1-3 TOOLS  ·  CLICK TOSS  ·  P / ESC PAUSE  ·  R RESTART';
+  txt(ctx, fitText(ctx, strip, 788, 9.2, '800'), 20, sy + 12.5, { size: 9.2, weight: '800', color: C.cream });
 }

@@ -22,11 +22,11 @@ export function drawTools(ctx, state, model, x, y, w, h) {
     ctx.fillStyle = t.active ? C.gold : C.panelHi;
     ctx.fill();
     txt(ctx, t.key, cx + 11.5, cy + 16, { size: 9.5, weight: '800', color: t.active ? C.ink : C.cream, align: 'center' });
-    txt(ctx, t.name, cx + 23, cy + 16, { size: 10, weight: '800', color: fg });
-    txt(ctx, `-$${t.cost}`, cx + cw - 5, cy + 16, { size: 9.5, weight: '800', color: t.empty ? C.dim : C.goldHi, align: 'right' });
-    txt(ctx, `x${t.count} LEFT`, cx + 23, cy + 28, { size: 8.2, weight: '700', color: t.empty ? C.bad : C.muted });
+    txt(ctx, t.name, cx + 23, cy + 16, { size: 10.5, weight: '800', color: fg });
+    txt(ctx, `-$${t.cost}`, cx + cw - 5, cy + 16, { size: 10, weight: '800', color: t.empty ? C.dim : C.goldHi, align: 'right' });
+    txt(ctx, `x${t.count} LEFT`, cx + 23, cy + 28, { size: 8.6, weight: '700', color: t.empty ? C.bad : C.muted });
     if (t.active) {
-      txt(ctx, 'READY', cx + cw - 5, cy + 28, { size: 8, weight: '800', color: C.gold, align: 'right' });
+      txt(ctx, 'READY', cx + cw - 5, cy + 28, { size: 8.2, weight: '800', color: C.gold, align: 'right' });
     }
   });
 }

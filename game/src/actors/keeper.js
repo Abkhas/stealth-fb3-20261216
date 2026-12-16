@@ -7,6 +7,7 @@ import { senseKeeper } from './keeperVision.js';
 import { updateKeeperState } from './keeperStates.js';
 import { updateSpeech, say, SPEECH } from './keeperSpeech.js';
 import { catchPlayer } from './catch.js';
+import { patrolSpeedMul, searchSpeedMul } from '../systems/alarmEffect.js';
 
 function moveToward(k, tx, ty, speed, grid, dt) {
   const a = angleTo(k.x, k.y, tx, ty);
@@ -55,7 +56,7 @@ export function updateKeeper(state, k, dt, blockers) {
     }
   } else if (k.state === 'SEARCHING') {
     if (k.investigate) {
-      const d = moveToward(k, k.investigate.x, k.investigate.y, KEEPER.searchSpeed, grid, dt);
+      const d = moveToward(k, k.investigate.x, k.investigate.y, KEEPER.searchSpeed * searchSpeedMul(state), grid, dt);
       moving = true;
       if (d < 9) {
         k.investigateTimer -= dt;
@@ -77,7 +78,7 @@ export function updateKeeper(state, k, dt, blockers) {
       }
     }
   } else {
-    const res = patrolStep(k, grid, dt, k.speed);
+    const res = patrolStep(k, grid, dt, k.speed * patrolSpeedMul(state));
     moving = res.moving;
   }
 

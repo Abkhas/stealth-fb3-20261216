@@ -1,9 +1,9 @@
-// Bottom footer (832x100): tools, bank vs carry, controls strip, active tool sentence and message.
+// Bottom footer (832x100): tools, active-tool/message panel, single-line controls strip and legend strip.
 import { C } from '../config.js';
 import { LAYOUT } from './layout.js';
 import { drawTools } from './drawTools.js';
-import { drawBankCarry } from './drawBankCarry.js';
 import { drawControls } from './drawControls.js';
+import { drawLegendStrip } from './drawLegendStrip.js';
 
 export function drawFooter(ctx, state, model) {
   const { x, y, w, h } = LAYOUT.footer;
@@ -17,7 +17,7 @@ export function drawFooter(ctx, state, model) {
   ctx.fillStyle = 'rgba(255,255,255,0.06)';
   ctx.fillRect(x, y + 2, w, 1);
 
-  drawTools(ctx, state, model, 14, y + 5, 300, 41);
-  drawBankCarry(ctx, state, model, 320, y + 5, 498, 41);
-  drawControls(ctx, state, model, 14, y + 48, 804);
+  drawTools(ctx, state, model, 14, y + 5, 296, 40);
+  drawControls(ctx, state, model, 316, y + 5, 496, 40);
+  drawLegendStrip(ctx, state, model, 14, y + 70, 800, 28);
 }

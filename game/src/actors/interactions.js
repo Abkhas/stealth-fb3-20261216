@@ -49,6 +49,7 @@ function completeInteraction(state, target) {
     if (item.taken) return;
     item.taken = true;
     state.purse += item.value;
+    state.relicsCarried = (state.relicsCarried || 0) + 1;
     state.stats.lootTaken += 1;
     state.floaters.push({ x: item.x, y: item.y - 12, text: `+$${item.value} ${item.label}`, color: item.color, life: 1.9, max: 1.9, vy: -18 });
     state.message = `TOOK ${item.label} (+$${item.value})`;

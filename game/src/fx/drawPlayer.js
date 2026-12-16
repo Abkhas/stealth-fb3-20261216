@@ -1,14 +1,40 @@
-// The player: a hooded lock-thief with a gold sash, facing marker and hold-E progress ring.
+// The player: a hooded lock-thief with a gold sash, facing marker, noise/masked rings and hold-E progress ring.
 import { C } from '../config.js';
 import { TAU } from '../world/geometry.js';
 import { roundRect, txt } from '../hud/drawText.js';
+import { noiseProfile } from '../world/noise.js';
+
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
 
 export function drawPlayer(ctx, state) {
   const p = state.player;
   const bob = p.moving ? Math.sin(p.stepPhase * 2) * 1.2 : 0;
-  const r = p.sneaking ? 8.2 : 9.4;
+  const r = p.sneaking ? 9.4 : 10.6;
+  const noise = state.noise && state.noise.label ? state.noise : noiseProfile(state);
   ctx.save();
   ctx.translate(p.x, p.y + bob);
+  // Footfall radius ring (or masked ring while the pump beat runs).
+  if (noise.masked) {
+    ctx.strokeStyle = 'rgba(127,243,255,0.85)';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.arc(0, 0, r + 13, 0, TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (noise.radius > 0) {
+    const col = noise.label === 'SOFT' ? C.good : C.warn;
+    ctx.strokeStyle = rgba(col, 0.36);
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(r + 6, noise.radius), 0, TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
   // Shadow.
   ctx.fillStyle = 'rgba(0,0,0,0.42)';
   ctx.beginPath();
@@ -24,28 +50,33 @@ export function drawPlayer(ctx, state) {
     ctx.stroke();
     ctx.setLineDash([]);
   }
-  // Cloak.
-  ctx.fillStyle = '#1c6e7c';
+  // Cloak with a pale rim so the thief pops against both floor and shadow.
+  ctx.fillStyle = '#2a93a6';
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, TAU);
   ctx.fill();
+  ctx.strokeStyle = '#f4e4bd';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
   ctx.strokeStyle = '#0a2a32';
-  ctx.lineWidth = 2.2;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(0, 0, r + 1.8, 0, TAU);
   ctx.stroke();
   // Gold sash.
   ctx.strokeStyle = C.gold;
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 2.8;
   ctx.beginPath();
   ctx.arc(0, 0, r - 2.2, Math.PI * 0.15, Math.PI * 0.85);
   ctx.stroke();
   // Hood / face toward angle.
   ctx.fillStyle = '#f4d9a8';
   ctx.beginPath();
-  ctx.arc(Math.cos(p.angle) * 3.6, Math.sin(p.angle) * 3.6, 4.2, 0, TAU);
+  ctx.arc(Math.cos(p.angle) * 4.2, Math.sin(p.angle) * 4.2, 4.8, 0, TAU);
   ctx.fill();
   ctx.fillStyle = '#0a2a32';
   ctx.beginPath();
-  ctx.arc(Math.cos(p.angle) * 5.4, Math.sin(p.angle) * 5.4, 1.6, 0, TAU);
+  ctx.arc(Math.cos(p.angle) * 6.2, Math.sin(p.angle) * 6.2, 1.8, 0, TAU);
   ctx.fill();
   // Facing chevron.
   ctx.fillStyle = C.goldHi;

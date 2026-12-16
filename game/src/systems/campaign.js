@@ -8,6 +8,8 @@ export function defaultCampaign() {
     currentRound: 0,
     history: [],
     best: {},
+    habits: {},
+    suspicionCarry: 0,
   };
 }
 

@@ -2,6 +2,8 @@
 import { surfaceAt } from './grid.js';
 import { dist } from './geometry.js';
 import { KEEPER } from '../config.js';
+import { loadInfo } from '../actors/weight.js';
+import { recordHabit } from '../systems/routeHabit.js';
 
 const WALK_RADIUS = { stone: 60, carpet: 27, grate: 88 };
 const SNEAK_RADIUS = { stone: 19, carpet: 11, grate: 25 };
@@ -15,6 +17,7 @@ export function noiseProfile(state) {
   let radius = 0;
   if (moving) {
     radius = sneaking ? SNEAK_RADIUS[surface] : WALK_RADIUS[surface];
+    radius *= loadInfo(state).noiseMul;
   }
   if (masked) radius = 0;
   const soft = sneaking || masked || (surface === 'carpet' && moving);
@@ -43,6 +46,7 @@ export function applyNoise(state, dt) {
     k.investigate = { x: p.x, y: p.y };
     k.lastNoise = { x: p.x, y: p.y, timer: 1.4 };
     if (k.state === 'ROUNDS' && k.suspicion >= KEEPER.searchAt) {
+      recordHabit(state, k);
       k.state = 'SEARCHING';
       k.investigateTimer = 3.4;
       k.speech = { text: '? Footsteps', timer: 2.2, kind: 'search' };

@@ -18,7 +18,7 @@ export function drawFloor(ctx, state) {
         ctx.fillStyle = 'rgba(70,20,8,0.18)';
         ctx.fillRect(x + 3, y + TILE - 5, TILE - 6, 2);
       } else if (tile.surface === 'grate') {
-        ctx.fillStyle = even ? C.grate : '#7f603f';
+        ctx.fillStyle = even ? C.grate : '#8a6a48';
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = 'rgba(20,12,8,0.42)';
         for (let i = 0; i < 4; i++) ctx.fillRect(x + 2, y + 3 + i * 5, TILE - 4, 2);
@@ -40,9 +40,9 @@ export function drawFloor(ctx, state) {
   }
   // Warm centre wash and edge falloff.
   const g = ctx.createRadialGradient(400, 240, 60, 400, 240, 520);
-  g.addColorStop(0, 'rgba(255,220,140,0.14)');
-  g.addColorStop(0.7, 'rgba(255,180,80,0.02)');
-  g.addColorStop(1, 'rgba(40,14,4,0.22)');
+  g.addColorStop(0, 'rgba(255,232,160,0.22)');
+  g.addColorStop(0.65, 'rgba(255,200,100,0.06)');
+  g.addColorStop(1, 'rgba(60,24,8,0.14)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, COLS * TILE, ROWS * TILE);
 }

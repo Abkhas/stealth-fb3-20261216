@@ -21,12 +21,17 @@ export function topKeeper(state) {
 
 export function statusModel(state) {
   const top = topKeeper(state);
-  const word = top ? top.state : 'ROUNDS';
+  const nm = state.nearMiss && state.nearMiss.timer > 0 ? state.nearMiss : null;
+  let word = top ? top.state : 'ROUNDS';
   const light = lightAt(state, state.player.x, state.player.y);
   const noise = state.noise && state.noise.label ? state.noise : noiseProfile(state);
   let cause = '';
   let color = C.good;
-  if (word === 'SEEN') {
+  if (nm && (word === 'ROUNDS' || word === 'SEARCHING')) {
+    word = 'NEAR MISS';
+    cause = `${nm.keeper} almost saw you - suspicion fading. Stay in shadow.`;
+    color = C.gold;
+  } else if (word === 'SEEN') {
     cause = `${top.name} has eyes on you - break line of sight!`;
     color = C.bad;
   } else if (word === 'HUNTING') {
@@ -56,6 +61,8 @@ export function statusModel(state) {
     footfallColor: noise.label === 'SOFT' ? C.good : C.bad,
     masked: noise.masked,
     surface: noise.surface,
+    carry: state.carriedSuspicion || 0,
+    nearMiss: !!nm,
     top,
   };
 }

@@ -9,6 +9,8 @@ import { bankValue, carryValue, caughtDropValue } from './scoring.js';
 import { isUnlocked, campaignComplete } from './campaign.js';
 import { LEVELS } from '../levels/levelIndex.js';
 import { fmtTime } from '../world/geometry.js';
+import { loadInfo } from '../actors/weight.js';
+import { alarmEffectText } from './alarmEffect.js';
 
 export function toolRows(state) {
   return TOOLS.map((t) => ({
@@ -76,6 +78,8 @@ export function hudModel(state) {
   const bank = bankValue(state);
   const carry = carryValue(state);
   const drop = caughtDropValue(state);
+  const load = loadInfo(state);
+  const relicsTaken = round.loot.filter((l) => l.taken).length;
   return {
     roundNumber: round.id,
     roundName: round.name,
@@ -96,6 +100,12 @@ export function hudModel(state) {
     purse: state.purse,
     glassCount: state.glassCount,
     glassValue: state.glassCount * 15,
+    relicsTaken,
+    relicsTotal: round.loot.length,
+    relicsCarried: load.relics,
+    loadPct: load.penaltyPct,
+    suspicionCarry: state.carriedSuspicion || 0,
+    alarmEffect: alarmEffectText(state.alarm),
     bank,
     carry,
     carryAlarm: ALARM.carryAdd,

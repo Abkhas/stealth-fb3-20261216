@@ -15,6 +15,8 @@ import { computeResult } from './scoring.js';
 import { recordRound, isUnlocked } from './campaign.js';
 import { saveCampaign } from './save.js';
 import { startRoundState } from './state.js';
+import { applyHabits } from './routeHabit.js';
+import { applySuspicionCarry, storeSuspicionCarry } from './suspicionCarry.js';
 import { LEVELS } from '../levels/levelIndex.js';
 
 function updateEffects(state, dt) {
@@ -43,6 +45,15 @@ export function startRound(state, index) {
   state.soundQueue = [];
   state.pumpPulse = 0;
   state.mode = 'play';
+  const learned = applyHabits(state);
+  const carry = applySuspicionCarry(state);
+  if (learned.length || carry > 0) {
+    const parts = [];
+    if (learned.length) parts.push(`${learned.join(', ')} start on a learned route habit`);
+    if (carry > 0) parts.push(`suspicion carries ${carry}%`);
+    state.message = parts.join(' - ');
+    state.messageTimer = 4.0;
+  }
   return state;
 }
 
@@ -82,6 +93,7 @@ export function completeRound(state, choice) {
   }
   state.result = result;
   state.mode = 'result';
+  storeSuspicionCarry(state);
   recordRound(state.campaign, state.roundIndex, result);
   saveCampaign(state.campaign);
   if (state.soundQueue) state.soundQueue.push(choice === 'carry' ? 'carry' : 'bank');

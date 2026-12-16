@@ -4,6 +4,7 @@ import { dist } from '../world/geometry.js';
 import { isWallAt } from '../world/grid.js';
 import { TOOLS, toolFor } from '../items/toolCatalog.js';
 import { say, SPEECH } from './keeperSpeech.js';
+import { recordHabit } from '../systems/routeHabit.js';
 
 const MAX_TOSS = 175;
 
@@ -70,6 +71,7 @@ export function useToolAt(state, wx, wy) {
         k.calm = 0;
         k.nearMissArmed = true;
         if (k.state === 'ROUNDS' || k.state === 'SEARCHING') {
+          if (k.state === 'ROUNDS') recordHabit(state, k);
           k.state = 'SEARCHING';
           say(k, SPEECH.lure, 'search', 2.4);
         }

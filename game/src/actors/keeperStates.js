@@ -2,6 +2,7 @@
 import { KEEPER } from '../config.js';
 import { say, SPEECH } from './keeperSpeech.js';
 import { addAlarm } from './alarm.js';
+import { recordHabit } from '../systems/routeHabit.js';
 
 export function triggerNearMiss(state, k, text = 'NEAR MISS - suspicion faded') {
   if (!k.nearMissArmed) return;
@@ -20,6 +21,7 @@ export function updateKeeperState(state, k, dt, info) {
       k.state = 'SEEN';
       k.calm = 0;
       k.nearMissArmed = true;
+      recordHabit(state, k);
       say(k, SPEECH.saw, 'seen', 2.6);
       state.seenCount += 1;
       addAlarm(state, 4, `${k.name} has eyes on you!`);
@@ -29,6 +31,7 @@ export function updateKeeperState(state, k, dt, info) {
       k.state = 'HUNTING';
       k.calm = 0;
       k.nearMissArmed = true;
+      recordHabit(state, k);
       say(k, SPEECH.hunt, 'hunt', 2.4);
     }
   } else if (k.suspicion >= KEEPER.searchAt && k.state === 'ROUNDS') {
@@ -37,6 +40,7 @@ export function updateKeeperState(state, k, dt, info) {
     k.investigate = k.lastSeen ? { x: k.lastSeen.x, y: k.lastSeen.y } : k.lastNoise ? { x: k.lastNoise.x, y: k.lastNoise.y } : null;
     k.investigateTimer = 3.4;
     k.nearMissArmed = true;
+    recordHabit(state, k);
     say(k, k.lastNoise ? SPEECH.heard : SPEECH.lost, 'search', 2.2);
   }
 

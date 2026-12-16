@@ -18,6 +18,7 @@ export function rosterRows(state) {
     color: k.color,
     stateColor: STATE_COLOR[k.state] || C.good,
     active: k.state === 'SEEN' || k.state === 'HUNTING',
+    habit: k.habit || null,
   }));
 }
 

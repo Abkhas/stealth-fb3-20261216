@@ -104,21 +104,21 @@ export function drawEffects(ctx, state) {
     const scale = 1 + 0.03 * Math.sin(state.time * 9);
     ctx.save();
     ctx.globalAlpha = a;
-    ctx.translate(PLAY_W / 2, 30);
+    ctx.translate(PLAY_W / 2, 32);
     ctx.scale(scale, scale);
-    const w = 330, h = 46;
+    const w = 370, h = 50;
     roundRect(ctx, -w / 2, -h / 2, w, h, 9);
     ctx.fillStyle = 'rgba(8,28,34,0.95)';
     ctx.fill();
     ctx.strokeStyle = C.gold;
     ctx.lineWidth = 2.4;
     ctx.stroke();
-    roundRect(ctx, -w / 2 + 5, -h / 2 + 5, 82, h - 10, 6);
+    roundRect(ctx, -w / 2 + 5, -h / 2 + 5, 86, h - 10, 7);
     ctx.fillStyle = C.gold;
     ctx.fill();
-    txt(ctx, 'NEAR MISS', -w / 2 + 46, 4, { size: 11.5, weight: '800', color: C.ink, align: 'center' });
-    txt(ctx, `${nm.keeper} almost saw you`, -w / 2 + 98, -3, { size: 12.5, weight: '800', color: C.goldHi });
-    txt(ctx, nm.text || 'suspicion faded - stay low', -w / 2 + 98, 12, { size: 9, weight: '700', color: C.cream, maxWidth: w - 110 });
+    txt(ctx, 'NEAR MISS', -w / 2 + 48, 4, { size: 11.5, weight: '800', color: C.ink, align: 'center' });
+    txt(ctx, `${nm.keeper} almost saw you`, -w / 2 + 100, -6, { size: 13, weight: '800', color: C.goldHi });
+    txt(ctx, 'RECOVERY: suspicion fading - stay in shadow', -w / 2 + 100, 10.5, { size: 9.8, weight: '700', color: C.cream, maxWidth: w - 110 });
     ctx.restore();
   }
 

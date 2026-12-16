@@ -103,7 +103,7 @@ export function drawTitle(ctx, state) {
   ctx.strokeStyle = 'rgba(255,201,74,0.45)';
   ctx.stroke();
   txt(ctx, 'BANK = $180 SAFE   ·   CARRY = $289 +12% ALARM', cx + cw / 2, cy + ch - 37, { size: 10, weight: '800', color: C.gold, align: 'center' });
-  txt(ctx, 'CAUGHT? YOU DROP $289, ALARM +12, EXIT SEALS 6s - NEVER A FAIL', cx + cw / 2, cy + ch - 23, { size: 8.2, weight: '700', color: C.cream, align: 'center' });
+  txt(ctx, 'CAUGHT? YOU DROP $289, ALARM +12, EXIT SEALS 6s - NEVER A FAIL', cx + cw / 2, cy + ch - 23, { size: 9.2, weight: '700', color: C.cream, align: 'center', maxWidth: cw - 16 });
 
   // Footer bar with counts and start prompt.
   ctx.fillStyle = 'rgba(4,16,20,0.92)';

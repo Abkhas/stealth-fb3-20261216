@@ -31,14 +31,18 @@ export function catchPlayer(state, k) {
 
   let dropValue = 0;
   let dropGlass = 0;
+  let dropRelics = 0;
   if (state.droppedPurse) {
     dropValue = state.droppedPurse.value;
     dropGlass = state.droppedPurse.glass;
+    dropRelics = state.droppedPurse.relics || 0;
   }
   dropValue += state.purse;
   dropGlass += state.glassCount;
+  dropRelics += state.relicsCarried || 0;
   state.purse = 0;
   state.glassCount = 0;
+  state.relicsCarried = 0;
 
   if (dropValue > 0 || dropGlass > 0) {
     const carry = Math.round(dropValue * 1.75) + dropGlass * 15;
@@ -47,6 +51,7 @@ export function catchPlayer(state, k) {
       y: p.y,
       value: dropValue,
       glass: dropGlass,
+      relics: dropRelics,
       carry,
       pulse: 0,
     };

@@ -4,6 +4,7 @@ import { dist, angleTo, angDiff } from '../world/geometry.js';
 import { hasLOS } from '../world/collision.js';
 import { visibilityFactor } from '../world/light.js';
 import { coverBlocker } from '../world/movingCover.js';
+import { visionRange } from '../systems/alarmEffect.js';
 
 export function visionBlockers(state) {
   const list = [];
@@ -21,13 +22,14 @@ export function senseKeeper(state, k, dt, blockers) {
   const toPlayer = Math.atan2(dy, dx);
   const half = KEEPER.halfAngle + (d < 30 ? 0.22 : 0);
   const inCone = angDiff(k.angle, toPlayer) <= half;
-  const inRange = d <= KEEPER.range;
+  const range = visionRange(state);
+  const inRange = d <= range;
   const los = d > 0 ? hasLOS(state.round.grid, k.x, k.y, p.x, p.y, blockers) : true;
   const seenNow = inRange && inCone && los;
 
   if (seenNow) {
     const vis = visibilityFactor(state, p.x, p.y, p.moving, p.sneaking);
-    const closeness = 1 - 0.5 * Math.min(1, d / KEEPER.range);
+    const closeness = 1 - 0.5 * Math.min(1, d / range);
     let rate = 112 * vis * closeness * (1 + state.alarm / 220);
     if (p.sneaking) rate *= 0.82;
     if (k.state === 'ROUNDS') rate *= 1.15;
