@@ -28,7 +28,7 @@ Open `http://localhost:8080` in desktop Chrome. The game is plain static files u
 - **Tools with prices:** Lure `$25`, Smoke `$150`, Pick `$75`. Expenses come out of the round payout.
 - **Living house:** lamps can be pinched and relight on a timer, the bell rings on its own timer and raises alarm, smoke blocks line of sight, and later rounds add moving cover and locked exits.
 - **Bank or carry:** three relics total `$165` per round; tide-glass adds `$15` each. Banking pays `round(180 * base / 165) + glass * 15` safe. Carrying pays `round(base * 1.75) + glass * 15` with `+12%` alarm.
-- **Caught is recoverable:** being caught drops the combined purse where you stood, adds `12%` alarm, seals the exit for 6 seconds, and moves you to the nearest safe shadow. The dropped purse can be picked up again. The round never instant-fails.
+- **Caught is recoverable:** being caught drops the combined purse where you stood, adds `12%` alarm, seals the exit for 6 seconds, and moves you to the shadow farthest from the keepers. The dropped purse can be picked up again. The round never instant-fails.
 
 ## Rounds
 
