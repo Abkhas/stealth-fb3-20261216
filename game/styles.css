@@ -1,0 +1,44 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #04161c;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+}
+
+#stage {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  display: block;
+  width: min(1024px, 100vw);
+  height: auto;
+  aspect-ratio: 1024 / 640;
+  background: #071a20;
+  box-shadow: 0 0 0 1px #1f5560, 0 18px 60px rgba(0, 0, 0, 0.65);
+  outline: none;
+  cursor: crosshair;
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff4d6;
+  font-size: 20px;
+}
